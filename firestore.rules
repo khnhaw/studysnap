@@ -1,0 +1,156 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: default deny all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidGrade(g) {
+      return g in ['ม.1', 'ม.2', 'ม.3', 'ม.4', 'ม.5', 'ม.6'];
+    }
+
+    function isValidSubjectId(s) {
+      return s in ['chemistry', 'math', 'biology', 'english'];
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.uid is string
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 120))
+        && (!('email' in data) || (data.email is string && data.email.size() <= 200))
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 500))
+        && isValidGrade(data.grade)
+        && data.selectedSubjects is list
+        && data.selectedSubjects.size() >= 1
+        && data.selectedSubjects.size() <= 4
+        && data.selectedSubjects.hasOnly(['chemistry', 'math', 'biology', 'english'])
+        && data.savedSummaries is list
+        && data.savedSummaries.size() <= 4
+        && data.savedSummaries.hasOnly(['chemistry', 'math', 'biology', 'english'])
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCustomCard(data, userId) {
+      return data.uid is string
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && isValidSubjectId(data.subjectId)
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 160
+        && data.subtitle is string
+        && data.subtitle.size() >= 1
+        && data.subtitle.size() <= 300
+        && data.detail is string
+        && data.detail.size() <= 600
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSubjectProgress(data, userId, subjectId) {
+      return data.uid is string
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && isValidSubjectId(data.subjectId)
+        && data.subjectId == subjectId
+        && data.quizAnswers is map
+        && data.quizAnswers.size() <= 5
+        && data.completedSteps is list
+        && data.completedSteps.size() <= 10
+        && data.completedSteps.hasOnly(['summary', 'cards', 'quiz', 'ready'])
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && incoming().keys().hasAll(['uid', 'grade', 'selectedSubjects', 'savedSummaries', 'createdAt', 'updatedAt'])
+        && incoming().keys().hasOnly(['uid', 'displayName', 'email', 'photoURL', 'grade', 'selectedSubjects', 'savedSummaries', 'createdAt', 'updatedAt'])
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'photoURL', 'grade', 'selectedSubjects', 'savedSummaries', 'updatedAt']);
+
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      match /customCards/{cardId} {
+        allow get: if isValidId(userId) && isValidId(cardId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.uid == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(cardId)
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && incoming().keys().hasAll(['uid', 'subjectId', 'title', 'subtitle', 'detail', 'createdAt'])
+          && incoming().keys().hasOnly(['uid', 'subjectId', 'title', 'subtitle', 'detail', 'createdAt'])
+          && isValidCustomCard(incoming(), userId)
+          && incoming().createdAt == request.time;
+
+        allow update: if false;
+
+        allow delete: if isValidId(userId) && isValidId(cardId) && isOwner(userId);
+      }
+
+      match /subjectProgress/{subjectId} {
+        allow get: if isValidId(userId) && isValidSubjectId(subjectId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.uid == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidSubjectId(subjectId)
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && incoming().keys().hasAll(['uid', 'subjectId', 'quizAnswers', 'completedSteps', 'updatedAt'])
+          && incoming().keys().hasOnly(['uid', 'subjectId', 'quizAnswers', 'completedSteps', 'updatedAt'])
+          && isValidSubjectProgress(incoming(), userId, subjectId)
+          && incoming().updatedAt == request.time;
+
+        allow update: if isValidId(userId)
+          && isValidSubjectId(subjectId)
+          && isOwner(userId)
+          && isValidSubjectProgress(incoming(), userId, subjectId)
+          && incoming().uid == existing().uid
+          && incoming().subjectId == existing().subjectId
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['quizAnswers', 'completedSteps', 'updatedAt']);
+
+        allow delete: if isValidId(userId) && isValidSubjectId(subjectId) && isOwner(userId);
+      }
+    }
+  }
+}

@@ -1,0 +1,269 @@
+<!DOCTYPE html><html lang="th"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudySnap — Subject Detail</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="61493906631947db===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'accent-orange': '#C2410C',
+        'on-accent-orange': '#FFFFFF',
+        'accent-orange-bright': '#F66018',
+        'blush-container': '#FCE7F3',
+        'on-blush-container': '#831843',
+        'light-primary': '#3525CD',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4F46E5',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#006E2D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#7CF994',
+        'light-on-secondary-container': '#007230',
+        'light-tertiary': '#822C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#AA3B00',
+        'light-on-tertiary-container': '#FFD1C1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#191C20',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#D8DAE0',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3F9',
+        'light-surface-container': '#ECEEF3',
+        'light-surface-container-high': '#E7E8EE',
+        'light-surface-container-highest': '#E1E2E8',
+        'light-on-surface': '#191C20',
+        'light-surface-variant': '#E3E0F4',
+        'light-on-surface-variant': '#464555',
+        'light-outline': '#777587',
+        'light-outline-variant': '#C7C4D8',
+        'light-inverse-surface': '#2E3135',
+        'light-inverse-on-surface': '#EFF0F6',
+        'light-inverse-primary': '#C3C0FF',
+        'dark-primary': '#C3C0FF',
+        'dark-on-primary': '#1D00A5',
+        'dark-primary-container': '#4F46E5',
+        'dark-on-primary-container': '#DAD7FF',
+        'dark-secondary': '#62DF7D',
+        'dark-on-secondary': '#003914',
+        'dark-secondary-container': '#1CA64D',
+        'dark-on-secondary-container': '#00250B',
+        'dark-tertiary': '#FFB599',
+        'dark-on-tertiary': '#5A1C00',
+        'dark-tertiary-container': '#AA3B00',
+        'dark-on-tertiary-container': '#FFD1C1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111418',
+        'dark-on-background': '#E1E2E8',
+        'dark-surface': '#111418',
+        'dark-surface-dim': '#111418',
+        'dark-surface-bright': '#37393E',
+        'dark-surface-container-lowest': '#0B0E12',
+        'dark-surface-container-low': '#191C20',
+        'dark-surface-container': '#1D2024',
+        'dark-surface-container-high': '#272A2F',
+        'dark-surface-container-highest': '#323539',
+        'dark-on-surface': '#E1E2E8',
+        'dark-surface-variant': '#464555',
+        'dark-on-surface-variant': '#C7C4D8',
+        'dark-outline': '#918FA1',
+        'dark-outline-variant': '#464555',
+        'dark-inverse-surface': '#E1E2E8',
+        'dark-inverse-on-surface': '#2E3135',
+        'dark-inverse-primary': '#4D44E3',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans Thai"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans Thai"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Thai"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Thai"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Thai"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-primary-container text-light-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-light-primary-container flex flex-col p-page-margin pb-28 gap-gutter-lg">
+
+    <!-- Top Circular Nav Header -->
+    <header class="pt-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <a href="../home/Home.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="กลับหน้าหลัก" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+      </a>
+
+      <h1 class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">เคมี • ม.5</h1>
+
+      <a href="../study-path/StudyPath.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="ดูเส้นทางทบทวน" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_horiz</span>
+      </a>
+    </header>
+
+    <main class="flex flex-col gap-gutter-md">
+      <!-- Mascot + White Progress Pill -->
+      <section class="flex flex-col items-center gap-gutter-sm" aria-label="ความคืบหน้ารายวิชา">
+        <div class="w-32 h-32 rounded-full overflow-hidden border-2 border-light-surface-variant bg-light-primary-container flex items-center justify-center">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDFHqtkATI2iO2cgo4Wb5nzJp3Ee8haNK_5rHBu8HskCHN0H2ip_DLiGvt08Mk0pjhxb7vLihsk3zaX3cLiPr_GzCZv9Ug5ir2R8r1BodnZm2yUkmB1_pOfeZZnzLrQW8_B0Jihhypq3t2gQaGiLAnVSXTGf-b8EwwY-SgaIctRw4wq7SnSOYUnfDC7CJfIo6fW9juBrpx2thHiFJLk6EzhUztFgoV2HOW_1LALR1GhR1MLc3Ncew" alt="มาสคอต StudySnap กำลังอ่านหนังสือ" class="w-full h-full object-cover" data-stitch-original-src="a40be03bc9502d46===../../images/study_mascot.jpg">
+        </div>
+
+        <div class="w-full rounded-lg bg-light-surface-container-lowest p-4 flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">ความคืบหน้าสมดุลเคมี</span>
+            <span class="font-mono text-title-md tabular-nums text-light-primary" data-design-text-token="title-md">40%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+            <div class="h-full bg-accent-orange-bright rounded-full" style="width: 40%"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main White Revision Cards Container -->
+      <section class="rounded-lg bg-light-surface-container-lowest p-5 flex flex-col items-center text-center gap-gutter-md" aria-labelledby="cards-heading">
+        <div class="w-14 h-14 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">style</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="cards-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+            การ์ดทบทวน (Revision Cards)
+          </h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            สรุปสูตรและคำศัพท์สำคัญเป็นใบเล็กๆ เพื่อทบทวนไวก่อนเข้าห้องสอบ
+          </p>
+        </div>
+
+        <button type="button" id="add-card-btn" class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-md border-2 border-dashed border-accent-orange-bright bg-light-surface-container-lowest text-accent-orange hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">สร้างการ์ดทบทวนใหม่</span>
+        </button>
+
+        <!-- Sample Quick Cards List -->
+        <div id="cards-list" class="w-full flex flex-col gap-gutter-sm pt-gutter-xs text-left">
+          <a href="../summary/Summary.html" class="w-full rounded-md bg-light-surface-container-low p-3 flex items-center justify-between gap-gutter-sm hover:bg-light-surface-variant transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">สูตรค่าคงที่สมดุล (Kc)</span>
+              <span class="font-mono text-body-sm text-light-primary" data-design-text-token="body-sm">Kc = [C]^c [D]^d / [A]^a [B]^b</span>
+            </div>
+            <span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="../study-path/StudyPath.html" class="w-full rounded-md bg-blush-container p-3 flex items-center justify-between gap-gutter-sm hover:bg-light-surface-variant transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">ดูเส้นทางทบทวนทีละขั้น</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">4 ขั้นตอนสู่ความพร้อมสอบเคมี</span>
+            </div>
+            <span class="material-symbols-outlined text-light-on-surface" aria-hidden="true">route</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Pill Bottom Navigation Shell (5 items) -->
+    <nav aria-label="เมนูหลัก" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-3 py-2 grid grid-cols-5 items-center gap-gutter-xs z-20">
+      <a href="../home/Home.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">หน้าหลัก</span>
+      </a>
+      <a href="../study-path/StudyPath.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">route</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">เส้นทาง</span>
+      </a>
+      <a href="../summary/Summary.html" aria-label="สรุปบทเรียน" class="flex flex-col items-center justify-center">
+        <span class="w-11 h-11 rounded-full bg-accent-orange text-on-accent-orange flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">article</span>
+        </span>
+      </a>
+      <a href="../subject-detail/SubjectDetail.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-1 text-accent-orange">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">style</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">การ์ด</span>
+      </a>
+      <a href="../quiz-progress/QuizProgress.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">quiz</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">ข้อสอบ</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    const addBtn = document.getElementById('add-card-btn');
+    const cardsList = document.getElementById('cards-list');
+    let addedCount = 0;
+    const sampleExtras = [
+      { title: 'หลักของเลอชาเตอลิเอ', sub: 'เพิ่มความเข้มข้น → สมดุลเลื่อนไปฝั่งตรงข้าม' },
+      { title: 'ผลของตัวเร่งปฏิกิริยา', sub: 'เข้าสู่สมดุลเร็วขึ้น แต่ค่า K คงเดิม' }
+    ];
+    addBtn.addEventListener('click', () => {
+      const item = sampleExtras[addedCount % sampleExtras.length];
+      addedCount++;
+      const el = document.createElement('a');
+      el.href = '../summary/Summary.html';
+      el.className = 'w-full rounded-md bg-light-surface-variant p-3 flex items-center justify-between gap-gutter-sm';
+      el.innerHTML = `<div class="flex flex-col"><span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">${item.title}</span><span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">${item.sub}</span></div><span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">chevron_right</span>`;
+      cardsList.prepend(el);
+    });
+  </script>
+
+
+</body></html>

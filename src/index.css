@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme {
+  --color-warning: #B45309;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FEF3C7;
+  --color-on-warning-container: #78350F;
+  --color-accent-orange: #C2410C;
+  --color-on-accent-orange: #FFFFFF;
+  --color-accent-orange-bright: #F66018;
+  --color-blush-container: #FCE7F3;
+  --color-on-blush-container: #831843;
+
+  --color-light-primary: #3525CD;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #4F46E5;
+  --color-light-on-primary-container: #FFFFFF;
+  --color-light-secondary: #006E2D;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #7CF994;
+  --color-light-on-secondary-container: #007230;
+  --color-light-tertiary: #822C00;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #AA3B00;
+  --color-light-on-tertiary-container: #FFD1C1;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #F8F9FF;
+  --color-light-on-background: #191C20;
+  --color-light-surface: #F8F9FF;
+  --color-light-surface-dim: #D8DAE0;
+  --color-light-surface-bright: #F8F9FF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F2F3F9;
+  --color-light-surface-container: #ECEEF3;
+  --color-light-surface-container-high: #E7E8EE;
+  --color-light-surface-container-highest: #E1E2E8;
+  --color-light-on-surface: #191C20;
+  --color-light-surface-variant: #E3E0F4;
+  --color-light-on-surface-variant: #464555;
+  --color-light-outline: #777587;
+  --color-light-outline-variant: #C7C4D8;
+  --color-light-inverse-surface: #2E3135;
+  --color-light-inverse-on-surface: #EFF0F6;
+  --color-light-inverse-primary: #C3C0FF;
+
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 24px;
+  --spacing-page-margin: 16px;
+
+  --font-display: "IBM Plex Sans Thai", sans-serif;
+  --font-headline: "IBM Plex Sans Thai", sans-serif;
+  --font-title: "IBM Plex Sans Thai", sans-serif;
+  --font-body: "IBM Plex Sans Thai", sans-serif;
+  --font-label: "IBM Plex Sans Thai", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+@layer base {
+  body {
+    background-color: #4F46E5;
+    color: #191C20;
+    font-family: "IBM Plex Sans Thai", sans-serif;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.material-symbols-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.text-display-lg {
+  font-size: 36px;
+  line-height: 44px;
+  letter-spacing: -0.5px;
+  font-weight: 700;
+}
+
+.text-display-lg-mobile {
+  font-size: 28px;
+  line-height: 36px;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+}
+
+.text-headline-lg {
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -0.2px;
+  font-weight: 600;
+}
+
+.text-headline-md {
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+
+.text-title-md {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+
+.text-body-md {
+  font-size: 15px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+.text-body-sm {
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+.text-label-lg {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+
+.text-label-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 500;
+}
+
+.text-mono-md {
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: 0px;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

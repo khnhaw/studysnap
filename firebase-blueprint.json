@@ -1,0 +1,133 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private student profile, selected grade, subjects, and bookmarked summaries.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "grade": {
+          "type": "string",
+          "enum": ["ม.1", "ม.2", "ม.3", "ม.4", "ม.5", "ม.6"]
+        },
+        "selectedSubjects": {
+          "type": "array",
+          "description": "List of selected subject IDs (1 to 4 items)."
+        },
+        "savedSummaries": {
+          "type": "array",
+          "description": "List of bookmarked subject summary IDs (0 to 4 items)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "grade", "selectedSubjects", "savedSummaries", "createdAt", "updatedAt"]
+    },
+    "CustomRevisionCard": {
+      "title": "CustomRevisionCard",
+      "description": "User-created revision flashcard for a specific subject.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subjectId": {
+          "type": "string",
+          "enum": ["chemistry", "math", "biology", "english"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "subtitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 600
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "subjectId", "title", "subtitle", "detail", "createdAt"]
+    },
+    "SubjectProgress": {
+      "title": "SubjectProgress",
+      "description": "Quiz answers and completed study path steps for a subject.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subjectId": {
+          "type": "string",
+          "enum": ["chemistry", "math", "biology", "english"]
+        },
+        "quizAnswers": {
+          "type": "object",
+          "description": "Map of questionId to selected optionId."
+        },
+        "completedSteps": {
+          "type": "array",
+          "description": "Completed step IDs on the study path."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "subjectId", "quizAnswers", "completedSteps", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private student profile and curriculum configuration."
+    },
+    "/users/{userId}/customCards/{cardId}": {
+      "schema": { "$ref": "#/entities/CustomRevisionCard" },
+      "description": "Custom revision flashcards owned by the student."
+    },
+    "/users/{userId}/subjectProgress/{subjectId}": {
+      "schema": { "$ref": "#/entities/SubjectProgress" },
+      "description": "Per-subject quiz answers and study path completion."
+    }
+  }
+}

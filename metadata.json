@@ -1,0 +1,6 @@
+{
+  "name": "StudySnap",
+  "description": "สรุปไว พร้อมสอบ — แอปจัดแผนอ่านสอบ สรุปบทเรียน แฟลชการ์ด และแบบทดสอบตามจุดอ่อนสำหรับนักเรียน ม.1–ม.6",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
